@@ -1,0 +1,7 @@
+nr,type_sheet,type_report,In_A,IdN_mA,IdN_report_mA,delay
+1,AC,AC,25,30,30,general
+2,A,AC,16,30,30,general
+3,F (HPI),F (HPI),25,30,30,general
+4,AC,AC,40,100,100,general
+5,AC,A-S,40,300,30,general
+6,A-S,A-S,63,300,300,S
