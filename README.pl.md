@@ -20,12 +20,12 @@ Wyłącznik potrzebuje 80 A, więc dom nadal jest bezpieczny. Wystarczy jednak p
 
 Przewód w środku maszyny dotyka metalowej obudowy. Ktoś trzyma lewą rękę na obudowie i stoi na metalowej kratce, która jest połączona z szyną ochronną w rozdzielnicy.
 
-| | Prąd zwarcia | Na obudowie | Przez człowieka | Wyłączenie |
+| | Wyłączenie | Prąd zwarcia | Na obudowie | Przez człowieka |
 |---|---|---|---|---|
-| 1. Ostatnie gniazdko, sam wyłącznik nadprądowy | 143 A | 62 V | 62 mA | wyłącznik nadprądowy po 10 ms |
-| 2. Przedłużacz, sam wyłącznik nadprądowy | 71,5 A | 83 V | 83 mA | wyłącznik nadprądowy, nawet po 17 s. Wolno najwyżej 0,4 s |
-| 3. Przedłużacz i wyłącznik różnicowoprądowy | 71,5 A | 83 V | 83 mA | wyłącznik różnicowoprądowy po 22 ms |
-| 4. Przedłużacz z przerwanym przewodem ochronnym i wyłącznik różnicowoprądowy | 0,2 A | 206 V | 206 mA | wyłącznik różnicowoprądowy po 22 ms. Sam nadprądowy nie wyłączy nigdy |
+| 1. Ostatnie gniazdko, sam wyłącznik nadprądowy | wyłącznik nadprądowy po 10 ms | 143 A | 62 V | 62 mA |
+| 2. Przedłużacz, sam wyłącznik nadprądowy | wyłącznik nadprądowy, nawet po 17 s. Wolno najwyżej 0,4 s | 71,5 A | 83 V | 83 mA |
+| 3. Przedłużacz i wyłącznik różnicowoprądowy | wyłącznik różnicowoprądowy po 22 ms | 71,5 A | 83 V | 83 mA |
+| 4. Przedłużacz z przerwanym przewodem ochronnym i wyłącznik różnicowoprądowy | wyłącznik różnicowoprądowy po 22 ms. Sam nadprądowy nie wyłączy nigdy | 0,2 A | 206 V | 206 mA |
 
 W domu z 2025 roku wszystkie obwody mają wyłączniki różnicowoprądowe. W przypadkach 1 i 2 celowo ich nie ma, żeby było widać, co robi sam wyłącznik nadprądowy.
 

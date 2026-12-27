@@ -20,12 +20,12 @@ The breaker needs 80 A, so the house is still safe. But with a 50 m extension re
 
 A wire inside the machine touches the metal case. Somebody has the left hand on the case and stands on a metal grate that is connected to the earth bar of the house.
 
-| | Fault current | On the case | Through the person | Switched off |
+| | Switched off | Fault current | On the case | Through the person |
 |---|---|---|---|---|
-| 1. Last socket, breaker only | 143 A | 62 V | 62 mA | by the breaker after 10 ms |
-| 2. Reel, breaker only | 71.5 A | 83 V | 83 mA | by the breaker, up to 17 s. Allowed are 0.4 s |
-| 3. Reel, residual current device | 71.5 A | 83 V | 83 mA | by the device after 22 ms |
-| 4. Reel with a broken protective wire, residual current device | 0.2 A | 206 V | 206 mA | by the device after 22 ms. The breaker alone never opens |
+| 1. Last socket, breaker only | by the breaker after 10 ms | 143 A | 62 V | 62 mA |
+| 2. Reel, breaker only | by the breaker, up to 17 s. Allowed are 0.4 s | 71.5 A | 83 V | 83 mA |
+| 3. Reel, residual current device | by the device after 22 ms | 71.5 A | 83 V | 83 mA |
+| 4. Reel with a broken protective wire, residual current device | by the device after 22 ms. The breaker alone never opens | 0.2 A | 206 V | 206 mA |
 
 The house of 2025 has residual current devices on all circuits. Cases 1 and 2 leave them out to show what the breaker does alone.
 
