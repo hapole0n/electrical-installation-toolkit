@@ -12,7 +12,7 @@ English | [Polski](README.pl.md)
 
 In January 2025 I designed the electrical installation of a house for a course. My report says that a fault to the metal case at the last socket draws 321 A and that the breaker opens at once. In December 2026 I looked at it again. I had written down the factor 2 for the way back and then not multiplied by it: with the same numbers it is 170 A, and with warm wires 143 A.
 
-The breaker needs 80 A, so the house is still safe. But with a 50 m extension reel in that socket only 71.5 A are left, and the slowest breaker that the standard allows then takes about **17 s**. A residual current device, measured in class, needs **22 ms**.
+The breaker needs 80 A, so on paper this circuit still meets the condition. Whether a real house is safe is shown only by a measurement. With a 50 m extension reel in that socket only 71.5 A are left, and the slowest breaker that the standard allows then takes about **17 s**. A residual current device, measured in class, needs **22 ms**.
 
 ## A fault in the garden
 
