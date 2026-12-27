@@ -33,7 +33,7 @@ Im dłuższy przewód, tym mniejszy prąd zwarcia i tym wyższe napięcie na obu
 
 ![Charakterystyka wyłącznika B16: pas między najszybszym a najwolniejszym dozwolonym wyłącznikiem. Przy 143 A każdy wyłącza od razu, a 71,5 A leży wewnątrz pasa](docs/assets/trip_curve.png)
 
-Wyłącznik B16 może zadziałać od razu już przy 48 A, a musi od 80 A. Przy 71,5 A jeden sprawny wyłącznik wyłączy po kilku milisekundach, a inny poczeka, aż nagrzeje się jego bimetal. Projekt musi liczyć się z tym wolniejszym. Za tym gniazdkiem granicą jest przedłużacz 39 m o przekroju 1,5 mm² albo 65 m o przekroju 2,5 mm².
+Wyłącznik B16 może zadziałać od razu już przy 48 A, a musi od 80 A. Przy 71,5 A jeden sprawny wyłącznik wyłączy po kilku milisekundach, a inny poczeka, aż nagrzeje się jego bimetal. Projekt musi liczyć się z tym wolniejszym. Za tym gniazdkiem granicą jest przedłużacz 39 m o przekroju 1,5 mm² albo 65 m o przekroju 2,5 mm². To wynik obliczeń dla tego jednego gniazdka, a nie reguła dla innych domów.
 
 Wszystko to dotyczy złych warunków, czyli przewodów nagrzanych do 70 stopni i napięcia obniżonego do 0,9. Przy zimnych przewodach i pełnych 230 V z tym samym przedłużaczem płynie 95 A i wyłącznik działa od razu, więc próba w chłodny poranek niczego by nie pokazała.
 

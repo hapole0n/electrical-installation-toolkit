@@ -33,7 +33,7 @@ A longer cable makes the fault current smaller and the voltage on the case highe
 
 ![Trip curve of a B16 breaker: a band between the fastest and the slowest allowed breaker. 143 A lie where every breaker opens at once, 71.5 A lie inside the band](docs/assets/trip_curve.png)
 
-A breaker B16 may open at once from 48 A and has to from 80 A. At 71.5 A one good breaker opens in a few milliseconds and another one waits until its bimetal is hot. The design has to count on the slow one. Behind this socket the limit is a reel of 39 m with 1.5 mm² or 65 m with 2.5 mm².
+A breaker B16 may open at once from 48 A and has to from 80 A. At 71.5 A one good breaker opens in a few milliseconds and another one waits until its bimetal is hot. The design has to count on the slow one. Behind this socket the limit is a reel of 39 m with 1.5 mm² or 65 m with 2.5 mm². This is calculated for this one socket and is not a rule for other houses.
 
 All this is the bad case: wires at 70 degrees and 0.9 of the voltage. With cold wires and the full 230 V the same reel gives 95 A, and the breaker opens at once. A test on a cool morning would not show the problem.
 
