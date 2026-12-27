@@ -5,6 +5,7 @@ import math
 from dataclasses import dataclass
 
 BAND = {"B": (3, 5), "C": (5, 10), "D": (10, 20)}
+RELEASE = 0.005       # s, assumed time of the magnetic release, the arc goes out at the next zero of the current
 
 
 @dataclass(frozen=True)
@@ -25,6 +26,15 @@ class Breaker:
     def possible(self) -> float:
         """Below this current no breaker of the type opens at once."""
         return BAND[self.curve][0] * self.rated
+
+    def fastest(self, current: float) -> float:
+        """Shortest time in seconds that the standard allows: at once from `possible` on, 1 s at 2.55 times."""
+        m = current / self.rated
+        if current >= self.possible:
+            return RELEASE
+        if m <= 1.13:
+            return math.inf
+        return math.log(m * m / (m * m - 1.13**2)) / math.log(2.55**2 / (2.55**2 - 1.13**2))
 
     def slowest(self, current: float) -> float:
         """Longest time in seconds that the standard allows.

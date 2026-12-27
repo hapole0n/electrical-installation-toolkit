@@ -145,7 +145,10 @@
   "same_numbers_both_wires_A": 170.4,
   "now_warm_wires_A": 143.0,
   "needed_A": 80,
-  "longest_circuit_m": 115.6
+  "longest_circuit_m": 115.6,
+  "longest_reel_1.5_m": 39.38,
+  "longest_reel_2.5_m": 65.63,
+  "longest_for_drop_m": 57.5
  },
  "peak_at_line_end": {
   "report_kA": 2.555,
@@ -169,6 +172,20 @@
    "list_2025": 110
   }
  },
+ "thermal_strength": {
+  "overhead line": {
+   "needed_mm2": 4.364,
+   "chosen_mm2": 70
+  },
+  "service cable": {
+   "needed_mm2": 4.364,
+   "chosen_mm2": 25
+  },
+  "main feeder": {
+   "needed_mm2": 0.552,
+   "chosen_mm2": 10
+  }
+ },
  "faults": {
   "socket": {
    "current_A": 143.0,
@@ -176,6 +193,7 @@
    "body_mA": 62.22,
    "off_after_s": 0.01029,
    "switched_off_by": "breaker",
+   "in_time": true,
    "c1_limit_mA": 498.6,
    "above_c1": false
   },
@@ -185,6 +203,7 @@
    "body_mA": 82.96,
    "off_after_s": 17.09,
    "switched_off_by": "breaker",
+   "in_time": false,
    "c1_limit_mA": 40.0,
    "above_c1": true
   },
@@ -194,6 +213,7 @@
    "body_mA": 82.96,
    "off_after_s": 0.022,
    "switched_off_by": "RCD",
+   "in_time": true,
    "c1_limit_mA": 463.2,
    "above_c1": false
   },
@@ -203,6 +223,7 @@
    "body_mA": 206.4,
    "off_after_s": null,
    "switched_off_by": "nothing",
+   "in_time": false,
    "c1_limit_mA": 40.0,
    "above_c1": true
   },
@@ -212,7 +233,18 @@
    "body_mA": 206.4,
    "off_after_s": 0.022,
    "switched_off_by": "RCD",
+   "in_time": true,
    "c1_limit_mA": 463.2,
+   "above_c1": false
+  },
+  "reel_cold": {
+   "current_A": 94.86,
+   "touch_voltage_V": 91.98,
+   "body_mA": 91.98,
+   "off_after_s": 0.01018,
+   "switched_off_by": "breaker",
+   "in_time": true,
+   "c1_limit_mA": 499.1,
    "above_c1": false
   }
  },
@@ -295,6 +327,7 @@
    "I3_theory_A": 4.002
   }
  ],
+ "capacitor_for_0.95_uF": 47.1,
  "rcd": [
   {
    "nr": 1,
@@ -371,7 +404,7 @@
    "times_ms": {
     "1": 35.67,
     "2": 24.67,
-    "5": 22.67
+    "5": 23.67
    },
    "problems": [
     "47 mA is not between 50 and 100 mA",
@@ -403,10 +436,10 @@
    "type": "A-S",
    "rated_mA": 300.0,
    "delay": "S",
-   "current_mA": 205.0,
+   "current_mA": 205.7,
    "currents_mA": [
     203.0,
-    206.0,
+    208.0,
     206.0
    ],
    "times_ms": {

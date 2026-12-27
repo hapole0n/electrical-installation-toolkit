@@ -5,7 +5,7 @@ import pytest
 
 from installkit.breaker import Breaker
 from installkit.cli import ROOT, scenarios
-from installkit.fault import C1, VOLTAGE, Fault, c1_limit, longest_circuit
+from installkit.fault import ALLOWED, C1, VOLTAGE, Fault, c1_limit, longest_circuit
 from installkit.house import House, report_loop
 from installkit.wires import OMEGA, Cable
 
@@ -92,3 +92,36 @@ def test_the_sum_of_2025():
     # the report printed 321 A. Both wires counted: R = 1.1951, X = 0.2172, Z = 1.2147, 207 / 1.2147 = 170.4 A
     assert report_loop(False) == pytest.approx(321, abs=0.5)
     assert report_loop(True) == pytest.approx(170.4, abs=0.1)
+
+
+def test_fastest_breaker():
+    b = Breaker.parse("B16")
+    # 1 s at 2.55 times the rated current, never at 1.13 times, at once from three times on
+    assert b.fastest(2.55 * 16) == pytest.approx(1)
+    assert b.fastest(1.13 * 16) == math.inf
+    assert b.fastest(48) == 0.005
+    assert all(b.fastest(i) < b.slowest(i) for i in range(24, 200))
+
+
+def test_the_reel_lies_between_the_limits():
+    # both answers are allowed at 71.5 A, only the fast one is in time
+    f = S["reel"]
+    assert f.breaker.possible < f.current < f.breaker.sure
+    assert f.breaker.fastest(f.current) < ALLOWED < f.breaker.slowest(f.current)
+
+
+def test_cold_wires_and_full_voltage():
+    # R = 0.0329 + 2 * (0.15152 + 0.03636 + 0.03636 + 0.36364 + 0.60606) = 2.4208, Z = 2.4247, 230 / 2.4247 = 94.9 A
+    f = S["reel_cold"]
+    assert f.current == pytest.approx(94.9, abs=0.05)
+    assert f.opens()[1] == "breaker" and f.opens()[0] < 0.02
+
+
+def test_longest_reel():
+    # loop allowed 207 / 80 = 2.5875 ohm, 2.584 of it resistance, minus 1.4416 for the socket: 1.1424 ohm
+    # one metre of 1.5 mm2 there and back: 2 * 1.1965 / 82.5 = 0.029006 ohm, that is 39.4 m
+    socket = HOUSE.cable(HOUSE.circuit(8))
+    n = longest_circuit(HOUSE.supply, Breaker.parse("B16"), 1.5, (socket,))
+    assert n == pytest.approx(39.4, abs=0.1)
+    whole = longest_circuit(HOUSE.supply, Breaker.parse("B16"), 2.5)
+    assert longest_circuit(HOUSE.supply, Breaker.parse("B16"), 2.5, (socket,)) == pytest.approx(whole - 50, abs=0.01)

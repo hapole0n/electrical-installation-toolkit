@@ -9,7 +9,11 @@ from .wires import OMEGA
 
 
 def capacitor_current(microfarad: float, voltage: float) -> float:
-    """Current in a supply wire, A. `microfarad` is the sum of the three capacitors in delta."""
+    """Current in a supply wire, A.
+
+    `microfarad` is the sum of three equal capacitors in delta. Three capacitors in star with this value each
+    draw the same current, so the measurement does not say which of the two was behind the board.
+    """
     return math.sqrt(3) * OMEGA * microfarad / 3 * 1e-6 * voltage
 
 

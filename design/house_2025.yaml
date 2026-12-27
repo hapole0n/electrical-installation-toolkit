@@ -30,6 +30,8 @@ circuits:
   # 26 m in the table, 22 m in the voltage drop
   - {nr: 10, name: fridge, power: 100, phases: 1, length: 26, section: 2.5, breaker: B16}
   - {nr: 11, name: air conditioning, power: 2270, phases: 1, length: 11, section: 2.5, breaker: B16}
+# Joule integral of the fuses in A2 s, read from the catalogue in 2025: 125 A in front of the first two, 32 A
+joule_integral: {overhead line: 110000, service cable: 110000, main feeder: 4030}
 materials_2025: {B16 one phase: 7, B10 one phase: 1, "cable 1.5 mm2, m": 25, "cable 2.5 mm2 for one phase, m": 110}
 # what the report printed, in percent of the voltage, with the drop of the main feeder
 report_drop: {1: 1.04, 2: 0.40, 3: 0.49, 4: 0.45, 5: 0.43, 6: 1.09, 7: 0.67, 8: 1.86, 9: 0.68, 10: 0.39, 11: 0.77}

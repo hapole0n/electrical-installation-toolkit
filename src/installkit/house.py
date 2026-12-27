@@ -9,7 +9,7 @@ import yaml
 from .breaker import Breaker
 from .fault import VOLTAGE, longest_circuit
 from .loop import Supply, peak_current, short_circuit_current
-from .wires import CAPACITY_C, Cable, voltage_drop
+from .wires import CAPACITY_C, Cable, smallest_section, voltage_drop
 
 DROP_LIMIT = 4.0      # percent, as in the report
 
@@ -38,6 +38,16 @@ class House:
     def feeder_drop(self) -> float:
         """Percent, main feeder with the whole allowed power."""
         return voltage_drop(self.data["allowed_power"], self.supply.cables[-1], 3)
+
+    def longest_for_drop(self, c: dict) -> float:
+        """Length in m at which the voltage drop reaches its limit."""
+        return c["length"] * (DROP_LIMIT - self.feeder_drop()) / voltage_drop(c["power"], self.cable(c), c["phases"])
+
+    def thermal(self) -> dict:
+        """Section in mm2 that survives the energy of the fuse in front of the cable, next to the chosen one."""
+        sizes = {c.name: c for c in self.supply.cables}
+        return {n: {"needed_mm2": smallest_section(e, sizes[n].material), "chosen_mm2": sizes[n].section}
+                for n, e in self.data["joule_integral"].items()}
 
     def check(self, c: dict) -> dict:
         """One circuit: design current, capacity, voltage drop, fault current at the end, longest length."""
