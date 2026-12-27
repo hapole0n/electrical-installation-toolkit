@@ -46,4 +46,4 @@ Voltage drop: with the main feeder, wires at 20 degrees, limit 4 %. Fault curren
 | List of materials: cable 1.5 mm2, m | 25 | 37 | Sum of the circuits in the table of the report |
 | List of materials: cable 2.5 mm2 for one phase, m | 110 | 162 | Sum of the circuits in the table of the report |
 
-Places where the report has two values for the same thing: service cable 35 and 25 mm2, cable of the cooker 4 and 2.5 mm2, length of the fridge circuit 26 and 22 m, power of the air conditioning 2270 and 2770 W, current of the computer 4.85 and 4.58 A, main feeder NYY-J 5x10 in the text and NA2XY 4x3,5 on the drawing. The currents of the two light circuits are exchanged in the table.
+Places where the report has two values for the same thing: service cable 35 and 25 mm2, cable of the cooker 4 and 2.5 mm2, length of the fridge circuit 26 and 22 m, power of the air conditioning 2270 and 2770 W, its breaker B16 in the text and B10 on the drawing, current of the computer 4.85 and 4.58 A, main feeder NYY-J 5x10 in the text and NA2XY 4x3,5 on the drawing. The currents of the two light circuits are exchanged in the table.
