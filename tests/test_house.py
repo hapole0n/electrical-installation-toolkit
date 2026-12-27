@@ -1,7 +1,12 @@
+import json
+import re
+
 import pytest
+import yaml
 
 from installkit.cli import ROOT, main
 from installkit.house import House, peak_2025
+from installkit.report import differences, markdown
 
 HOUSE = House(ROOT / "design/house_2025.yaml")
 
@@ -52,3 +57,52 @@ def test_peak_current_of_2025():
 def test_commands(args, capsys):
     assert main(args) == 0
     assert "does not replace" in capsys.readouterr().out
+
+
+def test_thermal_strength_like_in_the_report():
+    # 4.36 mm2 for the aluminium cables behind 125 A, 0.55 mm2 for the feeder behind 32 A
+    t = HOUSE.thermal()
+    assert t["overhead line"]["needed_mm2"] == pytest.approx(4.36, abs=0.01)
+    assert t["main feeder"]["needed_mm2"] == pytest.approx(0.55, abs=0.01)
+    assert all(v["needed_mm2"] < v["chosen_mm2"] for v in t.values())
+
+
+def test_longest_cable_for_the_voltage_drop():
+    # (4 - 0.3636) / 3.162 * 50 m = 57.5 m
+    c = HOUSE.circuit(8)
+    n = HOUSE.longest_for_drop(c)
+    assert n == pytest.approx(57.5, abs=0.05)
+    assert HOUSE.check(c | {"length": n})["drop_percent"] == pytest.approx(4)
+
+
+def test_another_house_needs_no_report(tmp_path, capsys):
+    d = {k: HOUSE.data[k] for k in ("supply", "demand_factor", "power_factor", "allowed_power", "grouping_factor")}
+    garage = {"nr": 1, "name": "garage", "power": 2000, "phases": 1, "length": 140, "section": 2.5, "breaker": "B16"}
+    d["circuits"] = [garage]
+    (tmp_path / "my.yaml").write_text(yaml.safe_dump(d))
+    assert main(["--house", str(tmp_path / "my.yaml"), "check"]) == 0
+    assert "garage" in (text := capsys.readouterr().out) and "NO" in text
+
+
+def test_generated_page_is_current():
+    assert (ROOT / "docs/house_2025.md").read_text(encoding="utf-8") == markdown(HOUSE)
+    assert len(differences(HOUSE)) == 11
+
+
+@pytest.mark.parametrize("name", ["README.md", "README.pl.md"])
+def test_numbers_of_the_readme(name):
+    """The main numbers on the page are the ones in results.json."""
+    r = json.loads((ROOT / "results.json").read_text(encoding="utf-8"))
+    text = (ROOT / name).read_text(encoding="utf-8").replace(",", ".")
+    s, f, last = r["general_sockets"], r["faults"], r["compensation"][5]
+    want = [f"{x:.0f} A" for x in (s["report_2025_A"], s["same_numbers_both_wires_A"], f["socket"]["current_A"],
+                                   f["reel_cold"]["current_A"])]
+    want += [f"{f['reel']['current_A']:.1f} A", f"{f['reel']['touch_voltage_V']:.0f} V",
+             f"{f['reel']['body_mA']:.0f} mA", f"{f['reel']['off_after_s']:.0f} s",
+             f"{1000 * f['reel_rcd']['off_after_s']:.0f} ms",
+             f"{f['cut_pe']['body_mA']:.0f} mA"]
+    want += [f"{int(s[k])} m" for k in ("longest_reel_1.5_m", "longest_reel_2.5_m", "longest_for_drop_m")]
+    want += [f"{r['circuits'][7]['drop_percent']:.2f} %", f"{r['peak_at_line_end']['right_kA']:.2f} kA",
+             f"{last['P_over_S']:.2f}", f"{last['I1_expected_A']:.2f} A", f"{r['capacitor_for_0.95_uF']:.0f} µF"]
+    missing = [w for w in want if not re.search(r"(?<![\d.])" + re.escape(w), text)]
+    assert not missing

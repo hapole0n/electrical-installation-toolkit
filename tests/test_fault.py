@@ -5,7 +5,7 @@ import pytest
 
 from installkit.breaker import Breaker
 from installkit.cli import ROOT, scenarios
-from installkit.fault import ALLOWED, C1, VOLTAGE, Fault, c1_limit, longest_circuit
+from installkit.fault import ALLOWED, VOLTAGE, Fault, c1_limit, longest_circuit
 from installkit.house import House, report_loop
 from installkit.wires import OMEGA, Cable
 
@@ -77,8 +77,11 @@ def test_broken_protective_wire():
 
 
 def test_c1_goes_through_its_points():
-    for t, i in C1:
+    points = {0.01: 500, 0.1: 400, 0.5: 100, 1: 50, 3: 40, 30: 40}
+    for t, i in points.items():
         assert c1_limit(t) == pytest.approx(i)
+    # half way between 0.1 and 0.5 s on both logarithmic scales: sqrt(0.1 * 0.5) = 0.2236 s, sqrt(400 * 100) = 200 mA
+    assert c1_limit(0.05**0.5) == pytest.approx(200)
 
 
 def test_longest_circuit_is_the_border():
