@@ -1,6 +1,7 @@
 """All pictures and films of the README, drawn from the calculation and from the tables of the reports.
 
-python tools/pictures.py banner | fault | lab | charts | mp4 OUT_DIR
+python tools/pictures.py banner | fault [N] | lab | charts | mp4 OUT_DIR
+N: only every N-th picture, for a quick look
 """
 from __future__ import annotations
 
@@ -138,11 +139,11 @@ def body(done: list[str], name: str | None, t: float, w: int, h: int) -> Image.I
     return p.done()
 
 
-def fault_frames(acts=ACTS) -> tuple[list, list[int]]:
+def fault_frames(every: int = 1) -> tuple[list, list[int]]:
     out, ms, done, n = [], [], [], 0
-    for name, words in acts:
-        for t in moments(name):
-            n += 1
+    for name, words in ACTS:
+        for t in moments(name)[every - 1::every]:
+            n += every
             s = Ostry(840, 460)
             c = s.window(8, 6, 824 + 4, 262, "fault.sim", "lamp", status=[words, clock(min(t, FAULTS[name].opens()[0]) if t > .1 else t)])
             s.rect(Box(c.x, c.y, c.w, c.h), o.WHITE)
@@ -154,7 +155,7 @@ def fault_frames(acts=ACTS) -> tuple[list, list[int]]:
             b = Box(c.x + 1, c.y + 1, 402, 150)
             s.foto(b, body(done, name, t, 804, 300))
             out.append(s.gotowa())
-            ms.append(MS)
+            ms.append(MS * every)
         done.append(name)
         ms[-1] = 900
     ms[-1] = 2500
@@ -349,7 +350,7 @@ def main(argv: list[str]) -> None:
             mp4(*FILMS[name][0](), out / f"installkit_{name}.mp4")
     else:
         make, quality = FILMS[what]
-        frames, ms = make()
+        frames, ms = make(int(argv[1])) if len(argv) > 1 else make()
         size = zapisz(frames, ASSETS / f"{what}.webp", ms, quality)
         print(what, len(frames), "frames,", round(sum(ms) / 1000, 1), "s,", round(size / 1e6, 2), "MB")
 
