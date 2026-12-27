@@ -107,6 +107,7 @@ def test_numbers_of_the_readme(name):
              f"{1000 * f['reel_rcd']['off_after_s']:.0f} ms",
              f"{f['cut_pe']['body_mA']:.0f} mA"]
     want += [f"{int(s[k])} m" for k in ("longest_reel_1.5_m", "longest_reel_2.5_m", "longest_for_drop_m")]
+    want += [f"{r['reel_heating'][k] / 1000:.0f} 000" for k in ("energy_A2s", "cable_allows_A2s")]
     peak = r["peak_at_line_end"]
     want += [f"{peak['right_R_over_X']:.3f}", f"{peak['report_R_over_X']:.4f}"]
     want += [f"{r['circuits'][7]['drop_percent']:.2f} %", f"{peak['right_kA']:.2f} kA",

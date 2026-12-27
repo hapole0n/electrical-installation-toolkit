@@ -35,6 +35,8 @@ A longer cable makes the fault current smaller and the voltage on the case highe
 
 A breaker B16 may open at once from 48 A and has to from 80 A. At 71.5 A one good breaker opens in a few milliseconds and another one waits until its bimetal is hot. The design has to count on the slow one. Behind this socket the limit is a reel of 39 m with 1.5 mm² or 65 m with 2.5 mm². This is calculated for this one socket and is not a rule for other houses.
 
+With the slow breaker the cable of the reel may get too hot as well: 71.5 A for 17 s is about 87 000 A²s, and the formula for heating by a fault allows about 30 000 for 1.5 mm² of copper in PVC. Above 5 s it is only a rough guide, because it leaves out the heat that the wire gives off.
+
 All this is the bad case: wires at 70 degrees and 0.9 of the voltage. With cold wires and the full 230 V the same reel gives 95 A, and the breaker opens at once. A test on a cool morning would not show the problem.
 
 ## The house
@@ -118,7 +120,7 @@ They are typed from memory or from the catalogues in my report. **All of them ha
 | Residual current device | 300, 150, 40 ms at 1, 2, 5 times, with S 130-500, 60-200, 50-150 ms | EN 61008-1 |
 | Time to switch off a socket circuit | 0.4 s | PN-HD 60364-4-41 |
 | Current capacity, 1.5 and 2.5 mm² | 19.5 and 27 A, times 0.75 for the way of laying, as in the report | PN-HD 60364-5-52 |
-| Heating by the fault, copper and aluminium in PVC | 115 and 76 A s½/mm² | PN-HD 60364-4-43 |
+| Heating by the fault, copper and aluminium in PVC | 115 and 76 A s½/mm², for times up to 5 s | PN-HD 60364-4-43 |
 | Curve c1, left hand to feet | 500 mA at 10 ms, 50 mA at 1 s, 40 mA from 3 s | IEC 60479-1 |
 
 ## What went wrong and what I changed
@@ -165,6 +167,7 @@ pytest
 
 - Nothing here was measured in a real house. A real fault loop is measured with an instrument before the installation is used.
 - The body has 1000 ohm here. In reality it depends on the voltage, the skin, water and shoes, and it can be less.
+- A reel that stays wound up gets hotter under load than a cable on the ground. Above 70 degrees its wires have more resistance than here, and the fault current is smaller.
 - The slow part of the breaker is one bimetal with one time constant, set to one point of the standard. The curve of the maker is more exact.
 - The 22 ms are the mean of three measurements on one device at five times its rated current.
 - The transformer counts with the same impedance for all kinds of faults. An arc at the fault would make the current smaller.

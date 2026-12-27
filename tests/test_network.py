@@ -4,7 +4,7 @@ import math
 import pytest
 
 from installkit.loop import Supply, peak_current, short_circuit_current
-from installkit.wires import OMEGA, Cable, smallest_section, voltage_drop
+from installkit.wires import OMEGA, Cable, energy_limit, smallest_section, voltage_drop
 
 
 def test_resistance_of_a_wire():
@@ -63,6 +63,9 @@ def test_thermal_strength():
     # as in the report: sqrt(110000) / 76 = 4.36 mm2 aluminium, sqrt(4030) / 115 = 0.55 mm2 copper
     assert smallest_section(110000, "Al") == pytest.approx(4.364, abs=1e-3)
     assert smallest_section(4030) == pytest.approx(0.552, abs=1e-3)
+    # the other way round, 1.5 mm2 of copper: (115 * 1.5)^2 = 172.5^2 = 29756 A2s
+    assert energy_limit(1.5) == pytest.approx(29756.25)
+    assert smallest_section(energy_limit(25, "Al"), "Al") == pytest.approx(25)
 
 
 def test_omega():

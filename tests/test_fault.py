@@ -46,6 +46,8 @@ def test_reel_on_paper():
     assert f.current == pytest.approx(71.5, abs=0.05)
     assert f.touch_voltage == pytest.approx(71.5 * (0.43509 + 0.72515), abs=0.2)
     assert f.current < f.breaker.sure
+    # until the slowest breaker opens: 71.5^2 * 17.09 = 87 370 A2s, almost three times what 1.5 mm2 of copper takes
+    assert f.current**2 * f.opens()[0] == pytest.approx(87370, rel=1e-3)
 
 
 def test_wave_solves_the_differential_equation():

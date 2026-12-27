@@ -35,6 +35,8 @@ Im dłuższy przewód, tym mniejszy prąd zwarcia i tym wyższe napięcie na obu
 
 Wyłącznik B16 może zadziałać od razu już przy 48 A, a musi od 80 A. Przy 71,5 A jeden sprawny wyłącznik wyłączy po kilku milisekundach, a inny poczeka, aż nagrzeje się jego bimetal. Projekt musi liczyć się z tym wolniejszym. Za tym gniazdkiem granicą jest przedłużacz 39 m o przekroju 1,5 mm² albo 65 m o przekroju 2,5 mm². To wynik obliczeń dla tego jednego gniazdka, a nie reguła dla innych domów.
 
+Przy wolnym wyłączniku może się też przegrzać przewód przedłużacza: 71,5 A przez 17 s to około 87 000 A²s, a wzór na nagrzewanie przy zwarciu dopuszcza dla miedzi 1,5 mm² w PVC około 30 000. Powyżej 5 s jest to tylko przybliżenie, bo wzór pomija ciepło, które przewód oddaje.
+
 Wszystko to dotyczy złych warunków, czyli przewodów nagrzanych do 70 stopni i napięcia obniżonego do 0,9. Przy zimnych przewodach i pełnych 230 V z tym samym przedłużaczem płynie 95 A i wyłącznik działa od razu, więc próba w chłodny poranek niczego by nie pokazała.
 
 ## Dom
@@ -118,7 +120,7 @@ Są wpisane z pamięci albo z katalogów, które były w moim projekcie. **Zanim
 | Wyłącznik różnicowoprądowy | 300, 150, 40 ms przy 1, 2, 5 razy, typ S 130-500, 60-200, 50-150 ms | PN-EN 61008-1 |
 | Czas wyłączenia obwodu gniazd | 0,4 s | PN-HD 60364-4-41 |
 | Obciążalność przewodów 1,5 i 2,5 mm² | 19,5 i 27 A, razy 0,75 za sposób ułożenia, jak w projekcie | PN-HD 60364-5-52 |
-| Nagrzewanie przy zwarciu, miedź i aluminium w PVC | 115 i 76 A s½/mm² | PN-HD 60364-4-43 |
+| Nagrzewanie przy zwarciu, miedź i aluminium w PVC | 115 i 76 A s½/mm², dla czasów do 5 s | PN-HD 60364-4-43 |
 | Krzywa c1, lewa ręka do stóp | 500 mA przy 10 ms, 50 mA przy 1 s, 40 mA od 3 s | IEC 60479-1 |
 
 ## Co poszło nie tak i co zmieniłem
@@ -165,6 +167,7 @@ Polecenie `fault` zna też opcje `--cut-pe` (przerwany przewód ochronny), `--co
 
 - Nic z tego nie było mierzone w prawdziwym domu. Prawdziwą pętlę zwarcia mierzy się przyrządem, zanim ktoś zacznie używać instalacji.
 - Ciało ma tu 1000 omów. W rzeczywistości zależy to od napięcia, skóry, wody i butów, a rezystancja może być mniejsza.
+- Zwinięty przedłużacz nagrzewa się pod obciążeniem mocniej niż przewód rozłożony na ziemi. Powyżej 70 stopni jego przewody mają większą rezystancję niż w tych obliczeniach, więc prąd zwarcia jest mniejszy.
 - Wolna część wyłącznika to jeden bimetal z jedną stałą czasową, dopasowany do jednego punktu normy. Charakterystyka producenta jest dokładniejsza.
 - 22 ms to średnia z trzech pomiarów jednego wyłącznika przy pięciokrotnym prądzie różnicowym.
 - Transformator ma w obliczeniach tę samą impedancję dla każdego rodzaju zwarcia. Łuk w miejscu zwarcia zmniejszyłby prąd.

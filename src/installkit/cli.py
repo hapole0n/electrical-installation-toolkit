@@ -13,7 +13,7 @@ from .fault import ALLOWED, NOMINAL, VOLTAGE, Fault, c1_limit, longest_circuit
 from .house import House, peak_2025, report_loop
 from .rcd import evaluate
 from .report import markdown
-from .wires import Cable
+from .wires import Cable, energy_limit
 
 HERE = Path(__file__).resolve().parents[2]
 ROOT = HERE if (HERE / "design").is_dir() else Path.cwd()      # a copy in site-packages looks into the present folder
@@ -51,7 +51,8 @@ def results(house: House, data: Path) -> dict:
     constant = read(data / "compensation_constant_load.csv")
     checks, b16 = house.checks(), Breaker.parse("B16")
     socket = house.cable(house.circuit(8))
-    rcd = evaluate(data)
+    rcd, cases = evaluate(data), scenarios(house)
+    reel = cases["reel"]
     return rounded({
         "note": WARNING,
         "demand": house.demand(),
@@ -66,7 +67,8 @@ def results(house: House, data: Path) -> dict:
         "materials": {k: {"needed": v, "list_2025": house.data["materials_2025"][k]}
                       for k, v in house.needed().items()},
         "thermal_strength": house.thermal(),
-        "faults": {k: describe(f) for k, f in scenarios(house).items()},
+        "faults": {k: describe(f) for k, f in cases.items()},
+        "reel_heating": {"energy_A2s": reel.current**2 * reel.opens()[0], "cable_allows_A2s": energy_limit(1.5)},
         "compensation": [powers(r) | {"I3_A": r["I3_A"], "I3_theory_A": capacitor_current(r["C_uF"], r["U_V"])}
                          for r in constant],
         "capacitor_for_0.95_uF": capacitor_for(600, 0.23, 0.95, 397.8),

@@ -250,6 +250,10 @@
    "above_c1": false
   }
  },
+ "reel_heating": {
+  "energy_A2s": 87370.0,
+  "cable_allows_A2s": 29760.0
+ },
  "compensation": [
   {
    "P_W": 600.0,

@@ -39,6 +39,14 @@ def smallest_section(energy: float, material: str = "Cu") -> float:
     return math.sqrt(energy) / K_PVC[material]
 
 
+def energy_limit(section: float, material: str = "Cu") -> float:
+    """Joule integral in A2 s that a wire in PVC survives, the reverse of `smallest_section`.
+
+    The formula counts no heat that leaves the wire. It is meant for times up to 5 s, above that it is a rough guide.
+    """
+    return (K_PVC[material] * section) ** 2
+
+
 def voltage_drop(power: float, cable: Cable, phases: int, temperature: float = 20.0) -> float:
     """Percent of the voltage. One phase: the current flows there and back, so the length counts twice."""
     r = cable.resistance(temperature)
