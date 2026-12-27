@@ -151,6 +151,8 @@
   "longest_for_drop_m": 57.5
  },
  "peak_at_line_end": {
+  "report_R_over_X": 0.1458,
+  "right_R_over_X": 1.458,
   "report_kA": 2.555,
   "right_kA": 1.596
  },

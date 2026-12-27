@@ -10,6 +10,7 @@ def differences(house: House) -> list[tuple[str, str, str, str]]:
     """What the report printed, what comes out now, why."""
     s, sockets, cooker = house.supply, house.check(house.circuit(8)), house.circuit(1)
     three = short_circuit_current(s.three_phase((house.cable(cooker),)), c=0.9)
+    peak = peak_2025()
     rows = [
         ("Fault current at the last general socket", f"{report_loop(False):.0f} A",
          f"{report_loop(True):.0f} A, with warm wires {sockets['fault_A']:.0f} A",
@@ -22,8 +23,9 @@ def differences(house: House) -> list[tuple[str, str, str, str]]:
         ("Reactance of the overhead line", "0.0704 ohm", f"{s.cables[0].reactance:.4f} ohm",
          "The value for one kilometre was not multiplied by 0.35 km"),
         ("Resistance of the transformer", "0.040 ohm", f"{s.transformer.real:.4f} ohm", "2.05 % was rounded to 2.5 %"),
-        ("Peak current at the end of the overhead line", "2.55 kA", f"{peak_2025()['right_kA']:.2f} kA",
-         "X/R was put where the formula has R/X"),
+        ("Peak current at the end of the overhead line", "2.55 kA", f"{peak['right_kA']:.2f} kA",
+         f"R/X is {peak['right_R_over_X']:.3f}, the decimal point was one place too far left "
+         f"({peak['report_R_over_X']:.4f})"),
         ("Three-phase short circuit at the cooker", "203 A", f"{three:.0f} A",
          "Three phases need no way back, and the sum of the reactances was made of resistances"),
     ]

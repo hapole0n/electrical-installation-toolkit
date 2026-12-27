@@ -89,8 +89,13 @@ def report_loop(way_back_everywhere: bool) -> float:
 
 
 def peak_2025() -> dict:
-    """Peak of the short circuit at the end of the overhead line: X/R was written where R/X belongs."""
-    z = complex(0.191632, 0.1314082)
-    swapped = 1.02 + 0.98 * math.exp(-3 * 0.14583)
+    """Peak of the short circuit at the end of the overhead line.
+
+    The report has the right fraction, R/X = 0.191632 / 0.1314082, and prints 0.14583 as its value. It is 1.4583: the
+    decimal point was one place too far left.
+    """
+    z, printed = complex(0.191632, 0.1314082), 0.14583
+    kappa = 1.02 + 0.98 * math.exp(-3 * printed)
     rms = short_circuit_current(z, c=1.1)
-    return {"report_kA": swapped * math.sqrt(2) * rms / 1000, "right_kA": peak_current(z) / 1000}
+    return {"report_R_over_X": printed, "right_R_over_X": z.real / z.imag,
+            "report_kA": kappa * math.sqrt(2) * rms / 1000, "right_kA": peak_current(z) / 1000}

@@ -128,7 +128,7 @@ They are typed from memory or from the catalogues in my report. **All of them ha
 | Fault current, 2025 | "2(...)" was written, the sum was made without the 2, and the resistance of one cable went into the reactances: 321 A | 170 A with the same numbers, 143 A with warm wires |
 | Condition, 2025 | "321 A < 680 A", so it is fine | The current has to be larger than 80 A |
 | Voltage drop, 2025 | One wire, the current needs two | 3.53 % in place of 1.86 % |
-| Peak current, 2025 | X/R in a formula that wants R/X: 2.55 kA | 1.60 kA |
+| Peak current, 2025 | R/X is 1.458, the report has 0.1458: 2.55 kA | 1.60 kA |
 | List of materials, 2025 | 7 breakers B16 for 8 circuits, 110 m of cable for 162 m | Counted from the circuits |
 | First film in this repository | The current went from hand to hand. The curve c1 is for the way from the left hand to the feet, hand to hand counts only 0.4 of it | The person stands on a grate |
 | First table of the devices | Two times and one current came from the report | They are taken from the sheet |

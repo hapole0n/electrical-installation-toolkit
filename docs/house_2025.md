@@ -39,7 +39,7 @@ Voltage drop: with the main feeder, wires at 20 degrees, limit 4 %. Fault curren
 | Voltage drop, general sockets | 1.86 % | 3.53 % | One wire was counted. In a one-phase circuit the current flows there and back |
 | Reactance of the overhead line | 0.0704 ohm | 0.0246 ohm | The value for one kilometre was not multiplied by 0.35 km |
 | Resistance of the transformer | 0.040 ohm | 0.0328 ohm | 2.05 % was rounded to 2.5 % |
-| Peak current at the end of the overhead line | 2.55 kA | 1.60 kA | X/R was put where the formula has R/X |
+| Peak current at the end of the overhead line | 2.55 kA | 1.60 kA | R/X is 1.458, the decimal point was one place too far left (0.1458) |
 | Three-phase short circuit at the cooker | 203 A | 502 A | Three phases need no way back, and the sum of the reactances was made of resistances |
 | List of materials: B16 one phase | 7 | 8 | Sum of the circuits in the table of the report |
 | List of materials: B10 one phase | 1 | 2 | Sum of the circuits in the table of the report |

@@ -6,6 +6,7 @@ import yaml
 
 from installkit.cli import ROOT, main
 from installkit.house import House, peak_2025
+from installkit.loop import peak_current
 from installkit.report import differences, markdown
 
 HOUSE = House(ROOT / "design/house_2025.yaml")
@@ -48,9 +49,13 @@ def test_list_of_materials_was_too_short():
 
 def test_peak_current_of_2025():
     # R/X = 0.191632 / 0.131408 = 1.4583, kappa = 1.02 + 0.98 * exp(-4.375) = 1.0323, * sqrt(2) * 1.0933 = 1.596 kA
+    # with the 0.14583 of the report kappa = 1.02 + 0.98 * exp(-0.4375) = 1.6527, that is 2.555 kA
     p = peak_2025()
     assert p["report_kA"] == pytest.approx(2.555, abs=0.002)
     assert p["right_kA"] == pytest.approx(1.596, abs=0.001)
+    assert p["right_R_over_X"] / p["report_R_over_X"] == pytest.approx(10, rel=1e-4)
+    # R and X exchanged would give 1.77 kA, so this was not the mistake
+    assert peak_current(complex(0.1314082, 0.191632)) / 1000 == pytest.approx(1.771, abs=0.001)
 
 
 @pytest.mark.parametrize("args", [["check"], ["compensation"], ["rcd"], ["fault", "--reel", "50", "--rcd"]])
@@ -102,7 +107,9 @@ def test_numbers_of_the_readme(name):
              f"{1000 * f['reel_rcd']['off_after_s']:.0f} ms",
              f"{f['cut_pe']['body_mA']:.0f} mA"]
     want += [f"{int(s[k])} m" for k in ("longest_reel_1.5_m", "longest_reel_2.5_m", "longest_for_drop_m")]
-    want += [f"{r['circuits'][7]['drop_percent']:.2f} %", f"{r['peak_at_line_end']['right_kA']:.2f} kA",
+    peak = r["peak_at_line_end"]
+    want += [f"{peak['right_R_over_X']:.3f}", f"{peak['report_R_over_X']:.4f}"]
+    want += [f"{r['circuits'][7]['drop_percent']:.2f} %", f"{peak['right_kA']:.2f} kA",
              f"{last['P_over_S']:.2f}", f"{last['I1_expected_A']:.2f} A", f"{r['capacitor_for_0.95_uF']:.0f} µF"]
     missing = [w for w in want if not re.search(r"(?<![\d.])" + re.escape(w), text)]
     assert not missing

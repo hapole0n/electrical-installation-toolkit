@@ -128,7 +128,7 @@ Są wpisane z pamięci albo z katalogów, które były w moim projekcie. **Zanim
 | Prąd zwarcia, 2025 | We wzorze jest "2(...)", ale suma powstała bez tej dwójki, a do reaktancji trafiła rezystancja jednego z kabli: 321 A | 170 A z tych samych liczb, 143 A przy ciepłych przewodach |
 | Warunek, 2025 | "321 A < 680 A", więc w porządku | Prąd musi być większy niż 80 A |
 | Spadek napięcia, 2025 | Policzony jeden przewód, a prąd potrzebuje dwóch | 3,53 % zamiast 1,86 % |
-| Prąd udarowy, 2025 | X/R we wzorze, w którym jest R/X: 2,55 kA | 1,60 kA |
+| Prąd udarowy, 2025 | R/X wynosi 1,458, w projekcie jest 0,1458: 2,55 kA | 1,60 kA |
 | Zestawienie materiałów, 2025 | 7 wyłączników B16 na 8 obwodów, 110 m przewodu zamiast 162 m | Policzone z obwodów |
 | Pierwszy film w tym repozytorium | Prąd płynął z ręki do ręki. Krzywa c1 dotyczy drogi od lewej ręki do stóp, a droga z ręki do ręki liczy się tylko w 0,4 | Człowiek stoi na kratce |
 | Pierwsza tabela wyłączników | Dwa czasy i jeden prąd pochodziły ze sprawozdania | Są przepisane z protokołu |
