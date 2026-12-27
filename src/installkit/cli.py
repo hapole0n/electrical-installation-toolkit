@@ -15,7 +15,8 @@ from .rcd import evaluate
 from .report import markdown
 from .wires import Cable
 
-ROOT = Path(__file__).resolve().parents[2]
+HERE = Path(__file__).resolve().parents[2]
+ROOT = HERE if (HERE / "design").is_dir() else Path.cwd()      # a copy in site-packages looks into the present folder
 RCD_TIME = 0.022      # s, device 1 at five times the rated residual current, mean of three measurements in class
 
 

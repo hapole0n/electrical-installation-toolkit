@@ -10,7 +10,7 @@
 
 **To narzędzie do nauki. Nie zastępuje uprawnionego projektanta, obowiązujących norm ani pomiaru. Prąd może zabić.**
 
-W styczniu 2025 zaprojektowałem na zaliczenie instalację elektryczną domu. W projekcie napisałem, że przy zwarciu do obudowy w ostatnim gniazdku popłynie 321 A, więc wyłącznik zadziała od razu. W grudniu 2026 wróciłem do tych obliczeń i wyszło 143 A, bo współczynnik 2 za drogę powrotną zapisałem we wzorze, ale przez niego nie pomnożyłem.
+W styczniu 2025 zaprojektowałem na zaliczenie instalację elektryczną domu. W projekcie napisałem, że przy zwarciu do obudowy w ostatnim gniazdku popłynie 321 A, więc wyłącznik zadziała od razu. W grudniu 2026 wróciłem do tych obliczeń. Współczynnik 2 za drogę powrotną zapisałem we wzorze, ale przez niego nie pomnożyłem, więc z tych samych liczb wychodzi 170 A, a przy ciepłych przewodach 143 A.
 
 Wyłącznik potrzebuje 80 A, więc dom nadal jest bezpieczny. Wystarczy jednak podłączyć do tego gniazdka przedłużacz 50 m i zostaje 71,5 A. Najwolniejszy wyłącznik, na jaki pozwala norma, wyłącza wtedy dopiero po około **17 s**. Wyłącznik różnicowoprądowy, zmierzony na zajęciach, potrzebuje **22 ms**.
 
