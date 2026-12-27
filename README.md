@@ -49,7 +49,7 @@ The whole house is one file, [design/house_2025.yaml](design/house_2025.yaml). T
 
 ![Our handwritten sheet: six devices, trip currents and times](docs/assets/rcd_sheet.webp)
 
-In March 2025 four of us measured at which current and how fast six devices open. The report says that all of them are within the limits. The sheet from the lab says something else in three places:
+In March 2025 four of us measured at which current and how fast six devices open. The report says that all of them are within the limits. The numbers say something else in three places:
 
 ![Measured times of the six devices against the allowed ranges, device 3 is too slow at five times the rated current](docs/assets/rcd.png)
 

@@ -49,7 +49,7 @@ Cały dom jest zapisany w jednym pliku, [design/house_2025.yaml](design/house_20
 
 ![Nasz odręczny protokół: sześć wyłączników, prądy i czasy zadziałania](docs/assets/rcd_sheet.webp)
 
-W marcu 2025 we czterech mierzyliśmy, przy jakim prądzie i jak szybko działa sześć wyłączników. Według sprawozdania wszystkie mieszczą się w granicach, ale protokół z zajęć w trzech miejscach mówi co innego:
+W marcu 2025 we czterech mierzyliśmy, przy jakim prądzie i jak szybko działa sześć wyłączników. Według sprawozdania wszystkie mieszczą się w granicach, ale liczby w trzech miejscach mówią co innego:
 
 ![Zmierzone czasy sześciu wyłączników na tle dozwolonych przedziałów, wyłącznik 3 jest za wolny przy pięciokrotnym prądzie](docs/assets/rcd.png)
 
