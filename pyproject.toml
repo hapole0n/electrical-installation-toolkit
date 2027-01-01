@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "electrical-installation-toolkit"
+version = "1.0.0"
+description = "Study tool for low voltage installations: fault loop, breaker, residual current device, touch voltage, voltage drop, reactive power"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Oleh Kropyva", email = "github@kropyva.com" }]
+dependencies = ["numpy>=1.26", "pyyaml>=6.0"]
+
+[project.optional-dependencies]
+pictures = ["pillow>=11", "matplotlib>=3.9"]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[project.scripts]
+installkit = "installkit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["tools/style"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+"tools/*" = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

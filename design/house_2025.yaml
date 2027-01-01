@@ -1,0 +1,38 @@
+# The house of the project from January 2025, data as in the report. Names of the circuits translated.
+# Where the report gives two values, the comment names the other one.
+name: House, project of January 2025
+supply:
+  voltage: 400                 # V between phases, 230 V to neutral
+  short_circuit_power: 150000000 # VA on the 15.75 kV side
+  transformer: {power: 100000, load_loss: 2050, uk_percent: 4.5}
+  cables:
+    - {name: overhead line, material: Al, section: 70, length: 350, inductance: 0.224, method: air}
+    # 25 mm2 in the drawing, the voltage drop and the list of materials, 35 mm2 in the choice and the short circuit
+    - {name: service cable, material: Al, section: 25, length: 30, inductance: 0.260, method: ground}
+    # the drawing says NA2XY 4x3,5
+    - {name: main feeder, material: Cu, section: 10, length: 20, inductance: 0.311, method: ground}
+demand_factor: 0.8
+power_factor: 0.95
+allowed_power: 16000           # W
+main_fuse: 32                  # A, gG
+grouping_factor: 0.75
+circuits:
+  # the text says 4 mm2 for the cooker, the table and all calculations 2.5 mm2
+  - {nr: 1, name: electric cooker, power: 7500, phases: 3, length: 20, section: 2.5, breaker: B16}
+  - {nr: 2, name: workstation, power: 330, phases: 1, length: 10, section: 2.5, breaker: B16}
+  - {nr: 3, name: computer and printer, power: 1000, phases: 1, length: 10, section: 2.5, breaker: B16}
+  - {nr: 4, name: light in the rooms, power: 250, phases: 1, length: 15, section: 1.5, breaker: B10}
+  - {nr: 5, name: light in kitchen and bathroom, power: 150, phases: 1, length: 22, section: 1.5, breaker: B10}
+  - {nr: 6, name: sockets in the kitchen, power: 2275, phases: 1, length: 25, section: 2.5, breaker: B16}
+  - {nr: 7, name: sockets in the bathroom, power: 1330, phases: 1, length: 17, section: 2.5, breaker: B16}
+  - {nr: 8, name: general sockets, power: 2300, phases: 1, length: 50, section: 2.5, breaker: B16}
+  - {nr: 9, name: washing machine, power: 1800, phases: 1, length: 13, section: 2.5, breaker: B16}
+  # 26 m in the table, 22 m in the voltage drop
+  - {nr: 10, name: fridge, power: 100, phases: 1, length: 26, section: 2.5, breaker: B16}
+  - {nr: 11, name: air conditioning, power: 2270, phases: 1, length: 11, section: 2.5, breaker: B16}
+# Joule integral of the fuses in A2 s, read from the catalogue in 2025: 125 A in front of the first two, 32 A
+joule_integral: {overhead line: 110000, service cable: 110000, main feeder: 4030}
+materials_2025: {B16 one phase: 7, B10 one phase: 1, "cable 1.5 mm2, m": 25, "cable 2.5 mm2 for one phase, m": 110}
+# what the report printed, in percent of the voltage, with the drop of the main feeder
+report_drop: {1: 1.04, 2: 0.40, 3: 0.49, 4: 0.45, 5: 0.43, 6: 1.09, 7: 0.67, 8: 1.86, 9: 0.68, 10: 0.39, 11: 0.77}
+report_current: {1: 11.39, 2: 1.51, 3: 4.85, 4: 0.68, 5: 1.14, 6: 10.41, 7: 6.08, 8: 10.52, 9: 8.24, 10: 0.46, 11: 10.38}

@@ -1,0 +1,464 @@
+{
+ "note": "Study tool. It does not replace a qualified designer, the standards in force and a measurement.",
+ "demand": {
+  "installed_W": 19305,
+  "peak_W": 15440.0,
+  "current_A": 23.46
+ },
+ "circuits": [
+  {
+   "nr": 1,
+   "name": "electric cooker",
+   "breaker": "B16",
+   "current_A": 11.4,
+   "capacity_A": 20.25,
+   "drop_percent": 1.045,
+   "fault_A": 223.0,
+   "needed_A": 80.0,
+   "longest_m": 115.6,
+   "ok": true
+  },
+  {
+   "nr": 2,
+   "name": "workstation",
+   "breaker": "B16",
+   "current_A": 1.51,
+   "capacity_A": 20.25,
+   "drop_percent": 0.4544,
+   "fault_A": 273.9,
+   "needed_A": 80.0,
+   "longest_m": 115.6,
+   "ok": true
+  },
+  {
+   "nr": 3,
+   "name": "computer and printer",
+   "breaker": "B16",
+   "current_A": 4.577,
+   "capacity_A": 20.25,
+   "drop_percent": 0.6386,
+   "fault_A": 273.9,
+   "needed_A": 80.0,
+   "longest_m": 115.6,
+   "ok": true
+  },
+  {
+   "nr": 4,
+   "name": "light in the rooms",
+   "breaker": "B10",
+   "current_A": 1.144,
+   "capacity_A": 14.62,
+   "drop_percent": 0.5355,
+   "fault_A": 204.1,
+   "needed_A": 50.0,
+   "longest_m": 122.9,
+   "ok": true
+  },
+  {
+   "nr": 5,
+   "name": "light in kitchen and bathroom",
+   "breaker": "B10",
+   "current_A": 0.6865,
+   "capacity_A": 14.62,
+   "drop_percent": 0.5149,
+   "fault_A": 170.2,
+   "needed_A": 50.0,
+   "longest_m": 122.9,
+   "ok": true
+  },
+  {
+   "nr": 6,
+   "name": "sockets in the kitchen",
+   "breaker": "B16",
+   "current_A": 10.41,
+   "capacity_A": 20.25,
+   "drop_percent": 1.927,
+   "fault_A": 204.0,
+   "needed_A": 80.0,
+   "longest_m": 115.6,
+   "ok": true
+  },
+  {
+   "nr": 7,
+   "name": "sockets in the bathroom",
+   "breaker": "B16",
+   "current_A": 6.087,
+   "capacity_A": 20.25,
+   "drop_percent": 0.9853,
+   "fault_A": 236.2,
+   "needed_A": 80.0,
+   "longest_m": 115.6,
+   "ok": true
+  },
+  {
+   "nr": 8,
+   "name": "general sockets",
+   "breaker": "B16",
+   "current_A": 10.53,
+   "capacity_A": 20.25,
+   "drop_percent": 3.526,
+   "fault_A": 143.0,
+   "needed_A": 80.0,
+   "longest_m": 115.6,
+   "ok": true
+  },
+  {
+   "nr": 9,
+   "name": "washing machine",
+   "breaker": "B16",
+   "current_A": 8.238,
+   "capacity_A": 20.25,
+   "drop_percent": 1.007,
+   "fault_A": 256.4,
+   "needed_A": 80.0,
+   "longest_m": 115.6,
+   "ok": true
+  },
+  {
+   "nr": 10,
+   "name": "fridge",
+   "breaker": "B16",
+   "current_A": 0.4577,
+   "capacity_A": 20.25,
+   "drop_percent": 0.4351,
+   "fault_A": 200.6,
+   "needed_A": 80.0,
+   "longest_m": 115.6,
+   "ok": true
+  },
+  {
+   "nr": 11,
+   "name": "air conditioning",
+   "breaker": "B16",
+   "current_A": 10.39,
+   "capacity_A": 20.25,
+   "drop_percent": 1.05,
+   "fault_A": 267.8,
+   "needed_A": 80.0,
+   "longest_m": 115.6,
+   "ok": true
+  }
+ ],
+ "circuits_ok": 11,
+ "general_sockets": {
+  "report_2025_A": 321.3,
+  "same_numbers_both_wires_A": 170.4,
+  "now_warm_wires_A": 143.0,
+  "needed_A": 80,
+  "longest_circuit_m": 115.6,
+  "longest_reel_1.5_m": 39.38,
+  "longest_reel_2.5_m": 65.63,
+  "longest_for_drop_m": 57.5
+ },
+ "peak_at_line_end": {
+  "report_R_over_X": 0.1458,
+  "right_R_over_X": 1.458,
+  "report_kA": 2.555,
+  "right_kA": 1.596
+ },
+ "materials": {
+  "B16 one phase": {
+   "needed": 8,
+   "list_2025": 7
+  },
+  "B10 one phase": {
+   "needed": 2,
+   "list_2025": 1
+  },
+  "cable 1.5 mm2, m": {
+   "needed": 37,
+   "list_2025": 25
+  },
+  "cable 2.5 mm2 for one phase, m": {
+   "needed": 162,
+   "list_2025": 110
+  }
+ },
+ "thermal_strength": {
+  "overhead line": {
+   "needed_mm2": 4.364,
+   "chosen_mm2": 70
+  },
+  "service cable": {
+   "needed_mm2": 4.364,
+   "chosen_mm2": 25
+  },
+  "main feeder": {
+   "needed_mm2": 0.552,
+   "chosen_mm2": 10
+  }
+ },
+ "faults": {
+  "socket": {
+   "current_A": 143.0,
+   "touch_voltage_V": 62.22,
+   "body_mA": 62.22,
+   "off_after_s": 0.01029,
+   "switched_off_by": "breaker",
+   "in_time": true,
+   "c1_limit_mA": 498.6,
+   "above_c1": false
+  },
+  "reel": {
+   "current_A": 71.5,
+   "touch_voltage_V": 82.96,
+   "body_mA": 82.96,
+   "off_after_s": 17.09,
+   "switched_off_by": "breaker",
+   "in_time": false,
+   "c1_limit_mA": 40.0,
+   "above_c1": true
+  },
+  "reel_rcd": {
+   "current_A": 71.5,
+   "touch_voltage_V": 82.96,
+   "body_mA": 82.96,
+   "off_after_s": 0.022,
+   "switched_off_by": "RCD",
+   "in_time": true,
+   "c1_limit_mA": 463.2,
+   "above_c1": false
+  },
+  "cut_pe": {
+   "current_A": 0.2064,
+   "touch_voltage_V": 206.4,
+   "body_mA": 206.4,
+   "off_after_s": null,
+   "switched_off_by": "nothing",
+   "in_time": false,
+   "c1_limit_mA": 40.0,
+   "above_c1": true
+  },
+  "cut_pe_rcd": {
+   "current_A": 0.2064,
+   "touch_voltage_V": 206.4,
+   "body_mA": 206.4,
+   "off_after_s": 0.022,
+   "switched_off_by": "RCD",
+   "in_time": true,
+   "c1_limit_mA": 463.2,
+   "above_c1": false
+  },
+  "reel_cold": {
+   "current_A": 94.86,
+   "touch_voltage_V": 91.98,
+   "body_mA": 91.98,
+   "off_after_s": 0.01018,
+   "switched_off_by": "breaker",
+   "in_time": true,
+   "c1_limit_mA": 499.1,
+   "above_c1": false
+  }
+ },
+ "reel_heating": {
+  "energy_A2s": 87370.0,
+  "cable_allows_A2s": 29760.0
+ },
+ "compensation": [
+  {
+   "P_W": 600.0,
+   "Q_var": 2615.0,
+   "S_VA": 2501.0,
+   "cos_meter": 0.23,
+   "P_over_S": 0.2399,
+   "I1_A": 3.63,
+   "I1_expected_A": 3.894,
+   "I3_A": 0.0,
+   "I3_theory_A": 0.0
+  },
+  {
+   "P_W": 600.0,
+   "Q_var": 1836.0,
+   "S_VA": 1989.0,
+   "cos_meter": 0.31,
+   "P_over_S": 0.3016,
+   "I1_A": 2.89,
+   "I1_expected_A": 2.806,
+   "I3_A": 1.165,
+   "I3_theory_A": 1.153
+  },
+  {
+   "P_W": 600.0,
+   "Q_var": 1334.0,
+   "S_VA": 1769.0,
+   "cos_meter": 0.42,
+   "P_over_S": 0.3392,
+   "I1_A": 2.57,
+   "I1_expected_A": 2.125,
+   "I3_A": 1.906,
+   "I3_theory_A": 1.874
+  },
+  {
+   "P_W": 600.0,
+   "Q_var": 727.5,
+   "S_VA": 1677.0,
+   "cos_meter": 0.65,
+   "P_over_S": 0.3577,
+   "I1_A": 2.44,
+   "I1_expected_A": 1.372,
+   "I3_A": 2.813,
+   "I3_theory_A": 2.808
+  },
+  {
+   "P_W": 600.0,
+   "Q_var": 381.1,
+   "S_VA": 1671.0,
+   "cos_meter": 0.86,
+   "P_over_S": 0.3591,
+   "I1_A": 2.43,
+   "I1_expected_A": 1.034,
+   "I3_A": 3.348,
+   "I3_theory_A": 3.348
+  },
+  {
+   "P_W": 600.0,
+   "Q_var": 86.6,
+   "S_VA": 1707.0,
+   "cos_meter": 0.99,
+   "P_over_S": 0.3516,
+   "I1_A": 2.48,
+   "I1_expected_A": 0.8809,
+   "I3_A": 3.78,
+   "I3_theory_A": 3.783
+  },
+  {
+   "P_W": 615.0,
+   "Q_var": 0.0,
+   "S_VA": 1729.0,
+   "cos_meter": 0.99,
+   "P_over_S": 0.3558,
+   "I1_A": 2.51,
+   "I1_expected_A": 0.893,
+   "I3_A": 4.022,
+   "I3_theory_A": 4.002
+  }
+ ],
+ "capacitor_for_0.95_uF": 47.1,
+ "rcd": [
+  {
+   "nr": 1,
+   "type": "AC",
+   "rated_mA": 30.0,
+   "delay": "general",
+   "current_mA": 21.6,
+   "currents_mA": [
+    21.2,
+    21.9,
+    21.7
+   ],
+   "times_ms": {
+    "1": 33.33,
+    "2": 22.0,
+    "5": 22.0
+   },
+   "problems": [],
+   "fits_report_rating": true
+  },
+  {
+   "nr": 2,
+   "type": "A",
+   "rated_mA": 30.0,
+   "delay": "general",
+   "current_mA": 19.93,
+   "currents_mA": [
+    19.9,
+    20.0,
+    19.9
+   ],
+   "times_ms": {
+    "1": 36.0,
+    "2": 33.0,
+    "5": 26.0
+   },
+   "problems": [],
+   "fits_report_rating": true
+  },
+  {
+   "nr": 3,
+   "type": "F (HPI)",
+   "rated_mA": 30.0,
+   "delay": "general",
+   "current_mA": 19.37,
+   "currents_mA": [
+    19.2,
+    19.5,
+    19.4
+   ],
+   "times_ms": {
+    "1": 161.7,
+    "2": 84.67,
+    "5": 52.33
+   },
+   "problems": [
+    "52 ms at 5 x, allowed 0 to 40 ms",
+    "53 ms at 5 x, allowed 0 to 40 ms",
+    "52 ms at 5 x, allowed 0 to 40 ms"
+   ],
+   "fits_report_rating": true
+  },
+  {
+   "nr": 4,
+   "type": "AC",
+   "rated_mA": 100.0,
+   "delay": "general",
+   "current_mA": 50.1,
+   "currents_mA": [
+    47.0,
+    54.4,
+    48.9
+   ],
+   "times_ms": {
+    "1": 35.67,
+    "2": 24.67,
+    "5": 23.67
+   },
+   "problems": [
+    "47 mA is not between 50 and 100 mA",
+    "48.9 mA is not between 50 and 100 mA"
+   ],
+   "fits_report_rating": false
+  },
+  {
+   "nr": 5,
+   "type": "AC",
+   "rated_mA": 300.0,
+   "delay": "general",
+   "current_mA": 224.3,
+   "currents_mA": [
+    225.0,
+    224.0,
+    224.0
+   ],
+   "times_ms": {
+    "1": 47.33,
+    "2": 30.33,
+    "5": 22.67
+   },
+   "problems": [],
+   "fits_report_rating": false
+  },
+  {
+   "nr": 6,
+   "type": "A-S",
+   "rated_mA": 300.0,
+   "delay": "S",
+   "current_mA": 205.7,
+   "currents_mA": [
+    203.0,
+    208.0,
+    206.0
+   ],
+   "times_ms": {
+    "1": 296.0,
+    "2": 134.0,
+    "5": 92.0
+   },
+   "problems": [],
+   "fits_report_rating": true
+  }
+ ],
+ "rcd_with_problems": [
+  3,
+  4
+ ]
+}
