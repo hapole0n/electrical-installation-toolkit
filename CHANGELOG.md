@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0, December 2026
+## 1.0.0, January 2027
 
 - The house of January 2025 as a YAML file, checks of 11 circuits, a page with every difference to the report.
 - Fault to the metal case over time: fault loop, limits of the breaker, voltage on the case, current through a person, residual current device with the times measured in class.
